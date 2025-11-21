@@ -43,11 +43,11 @@ export default function DashboardLineCharts({ data }) {
     }));
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 mb-6">
       {/* Voltage Trends */}
-      <div className="bg-white p-6 rounded-xl shadow-sm">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Voltage Trends (V)</h3>
-        <div className="h-64">
+      <div className="bg-white p-4 md:p-6 rounded-xl shadow-sm">
+        <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-4">Voltage Trends (V)</h3>
+        <div className="h-56 md:h-64">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart
               data={voltageData}
@@ -94,9 +94,9 @@ export default function DashboardLineCharts({ data }) {
       </div>
 
       {/* Current Consumption Trends */}
-      <div className="bg-white p-6 rounded-xl shadow-sm">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Current Consumption (A)</h3>
-        <div className="h-64">
+      <div className="bg-white p-4 md:p-6 rounded-xl shadow-sm">
+        <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-4">Current Consumption (A)</h3>
+        <div className="h-56 md:h-64">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart
               data={currentData}
@@ -143,9 +143,9 @@ export default function DashboardLineCharts({ data }) {
       </div>
 
       {/* Energy & Load Trends */}
-      <div className="bg-white p-6 rounded-xl shadow-sm">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Energy & Load Trends</h3>
-        <div className="h-64">
+      <div className="bg-white p-4 md:p-6 rounded-xl shadow-sm">
+        <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-4">Energy & Load Trends</h3>
+        <div className="h-56 md:h-64">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart
               data={energyData}

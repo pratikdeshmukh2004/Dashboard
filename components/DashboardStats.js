@@ -33,17 +33,17 @@ export default function DashboardStats({ stats }) {
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
       {cards.map((card) => {
         const Icon = card.icon;
         return (
-          <div key={card.label} className="bg-white rounded-xl shadow-sm p-6 flex items-center space-x-4">
-            <div className={`p-3 rounded-lg ${card.bg}`}>
-              <Icon className={`w-6 h-6 ${card.color}`} />
+          <div key={card.label} className="bg-white rounded-xl shadow-sm p-4 md:p-6 flex items-center space-x-3 md:space-x-4">
+            <div className={`p-2 md:p-3 rounded-lg ${card.bg}`}>
+              <Icon className={`w-5 h-5 md:w-6 md:h-6 ${card.color}`} />
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-600">{card.label}</p>
-              <p className="text-2xl font-bold text-gray-900">{card.value}</p>
+              <p className="text-xs md:text-sm font-medium text-gray-600">{card.label}</p>
+              <p className="text-xl md:text-2xl font-bold text-gray-900">{card.value}</p>
             </div>
           </div>
         );

@@ -96,23 +96,23 @@ export default function ComplaintsManager() {
   return (
     <div className="space-y-6">
       {/* Header with Add Button */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Complaints Management</h2>
+          <h2 className="text-xl md:text-2xl font-bold text-gray-900">Complaints Management</h2>
           <p className="text-gray-500 mt-1">Track and manage device complaints</p>
         </div>
         <button
           onClick={() => setIsDialogOpen(true)}
-          className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors"
+          className="flex items-center justify-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors w-full sm:w-auto"
         >
           <Plus className="w-5 h-5" />
-          Register Complaint
+          <span className="whitespace-nowrap">Register Complaint</span>
         </button>
       </div>
 
       {/* Filter Section */}
-      <div className="bg-white p-4 rounded-lg border border-gray-200">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="bg-white p-3 md:p-4 rounded-lg border border-gray-200">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
           {/* Status Filter */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
@@ -170,25 +170,46 @@ export default function ComplaintsManager() {
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pillar ID</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Location</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Issue</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Priority</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Reported By</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                <th className="px-3 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                <th className="px-3 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pillar ID</th>
+                <th className="px-3 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden sm:table-cell">Location</th>
+                <th className="px-3 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Issue</th>
+                <th className="px-3 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden md:table-cell">Priority</th>
+                <th className="px-3 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden lg:table-cell">Reported By</th>
+                <th className="px-3 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider hidden lg:table-cell">Date</th>
+                <th className="px-3 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                <th className="px-3 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {filteredComplaints.map((complaint) => (
                 <tr key={complaint.id} className="hover:bg-gray-50">
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">#{complaint.id}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{complaint.pillarId}</td>
-                  <td className="px-6 py-4 text-sm text-gray-500">{complaint.location}</td>
-                  <td className="px-6 py-4 text-sm text-gray-900">{complaint.issue}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-3 md:px-6 py-4 whitespace-nowrap text-sm text-gray-900">#{complaint.id}</td>
+                  <td className="px-3 md:px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                    <div className="flex flex-col">
+                      <span>{complaint.pillarId}</span>
+                      <span className="sm:hidden text-xs text-gray-500">{complaint.location}</span>
+                    </div>
+                  </td>
+                  <td className="px-3 md:px-6 py-4 text-sm text-gray-500 hidden sm:table-cell">{complaint.location}</td>
+                  <td className="px-3 md:px-6 py-4 text-sm text-gray-900">
+                    <div className="flex flex-col">
+                      <span>{complaint.issue}</span>
+                      <div className="md:hidden mt-1 flex gap-2">
+                        <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                          complaint.priority === 'High' ? 'bg-red-100 text-red-800' :
+                          complaint.priority === 'Medium' ? 'bg-yellow-100 text-yellow-800' :
+                          'bg-green-100 text-green-800'
+                        }`}>
+                          {complaint.priority}
+                        </span>
+                      </div>
+                      <div className="lg:hidden mt-1 text-xs text-gray-500">
+                        By: {complaint.reportedBy} | {complaint.date}
+                      </div>
+                    </div>
+                  </td>
+                  <td className="px-3 md:px-6 py-4 whitespace-nowrap hidden md:table-cell">
                     <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
                       complaint.priority === 'High' ? 'bg-red-100 text-red-800' :
                       complaint.priority === 'Medium' ? 'bg-yellow-100 text-yellow-800' :
@@ -197,9 +218,9 @@ export default function ComplaintsManager() {
                       {complaint.priority}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-500">{complaint.reportedBy}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{complaint.date}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-3 md:px-6 py-4 text-sm text-gray-500 hidden lg:table-cell">{complaint.reportedBy}</td>
+                  <td className="px-3 md:px-6 py-4 whitespace-nowrap text-sm text-gray-500 hidden lg:table-cell">{complaint.date}</td>
+                  <td className="px-3 md:px-6 py-4 whitespace-nowrap">
                     <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
                       complaint.status === 'Open' ? 'bg-red-100 text-red-800' :
                       complaint.status === 'In Progress' ? 'bg-yellow-100 text-yellow-800' :
@@ -209,11 +230,11 @@ export default function ComplaintsManager() {
                       {complaint.status}
                     </span>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm">
+                  <td className="px-3 md:px-6 py-4 whitespace-nowrap text-sm">
                     <select
                       value={complaint.status}
                       onChange={(e) => updateStatus(complaint.id, e.target.value)}
-                      className="border border-gray-300 rounded px-2 py-1 text-xs focus:ring-2 focus:ring-indigo-500 text-gray-900"
+                      className="border border-gray-300 rounded px-2 py-1 text-xs focus:ring-2 focus:ring-indigo-500 text-gray-900 w-full"
                     >
                       <option value="Open">Open</option>
                       <option value="In Progress">In Progress</option>
@@ -230,8 +251,8 @@ export default function ComplaintsManager() {
 
       {/* Dialog Modal */}
       {isDialogOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-2 md:p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[95vh] md:max-h-[90vh] overflow-y-auto">
             {/* Dialog Header */}
             <div className="flex items-center justify-between p-6 border-b border-gray-200">
               <h3 className="text-xl font-semibold text-gray-900">Register New Complaint</h3>
@@ -244,8 +265,8 @@ export default function ComplaintsManager() {
             </div>
 
             {/* Dialog Content */}
-            <form onSubmit={handleAddComplaint} className="p-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <form onSubmit={handleAddComplaint} className="p-4 md:p-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                 {/* Pillar ID */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">

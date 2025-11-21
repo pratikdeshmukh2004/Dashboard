@@ -41,11 +41,11 @@ export default function DashboardCharts({ data, analysis }) {
     }));
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
       {/* Status Distribution */}
-      <div className="bg-white p-6 rounded-xl shadow-sm">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Device Status Distribution</h3>
-        <div className="h-80">
+      <div className="bg-white p-4 md:p-6 rounded-xl shadow-sm">
+        <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-4">Device Status Distribution</h3>
+        <div className="h-64 md:h-80">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
@@ -70,9 +70,9 @@ export default function DashboardCharts({ data, analysis }) {
       </div>
 
       {/* Top Energy Consumers */}
-      <div className="bg-white p-6 rounded-xl shadow-sm">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Top 5 Energy Consumers (kWh)</h3>
-        <div className="h-80">
+      <div className="bg-white p-4 md:p-6 rounded-xl shadow-sm">
+        <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-4">Top 5 Energy Consumers (kWh)</h3>
+        <div className="h-64 md:h-80">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={energyData}
@@ -90,9 +90,9 @@ export default function DashboardCharts({ data, analysis }) {
       </div>
 
       {/* Alerts Distribution */}
-      <div className="bg-white p-6 rounded-xl shadow-sm">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Alerts Breakdown</h3>
-        <div className="h-80">
+      <div className="bg-white p-4 md:p-6 rounded-xl shadow-sm">
+        <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-4">Alerts Breakdown</h3>
+        <div className="h-64 md:h-80">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
@@ -117,9 +117,9 @@ export default function DashboardCharts({ data, analysis }) {
       </div>
 
       {/* Phase Load Analysis */}
-      <div className="bg-white p-6 rounded-xl shadow-sm">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Phase Load Analysis (kW)</h3>
-        <div className="h-80">
+      <div className="bg-white p-4 md:p-6 rounded-xl shadow-sm">
+        <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-4">Phase Load Analysis (kW)</h3>
+        <div className="h-64 md:h-80">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={analysis.phaseLoad}
